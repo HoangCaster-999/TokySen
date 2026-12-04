@@ -37,8 +37,6 @@ interface MenuItem {
   price?: string;
   options?: PriceOption[];
   note?: string;
-  /** Foto des Gerichts (quadratisch). */
-  image?: string;
 }
 
 interface MenuSubSection {
@@ -70,9 +68,6 @@ function getPriceRows(item: MenuItem): PriceOption[] {
 
 // ─── menu data ────────────────────────────────────────────────────────────────
 
-/** Pfad eines Gerichtsfotos in /public/images/menu (quadratisch, 640 px, WebP). */
-const dish = (slug: string) => `${BASE_PATH}/images/menu/${slug}.webp`;
-
 const MAIN_OPTIONS: PriceOption[] = [
   { label: "Tofu (A)", price: "10,90 €" },
   { label: "Hähnchen (B)", price: "11,90 €" },
@@ -100,7 +95,7 @@ const VORSPEISEN_SECTIONS: MenuSubSection[] = [
     title: "Suppen",
     items: [
       {
-        id: "1", name: "Tom Kha", allergens: "A, D, F, G", image: dish("tom-kha"),
+        id: "1", name: "Tom Kha", allergens: "A, D, F, G",
         description: "Kokossuppe nach thailändischer Art mit Champignons und Cherrytomaten, verfeinert mit Koriander.",
         options: SOUP_OPTIONS,
       },
@@ -130,8 +125,8 @@ const VORSPEISEN_SECTIONS: MenuSubSection[] = [
     title: "Salate",
     items: [
       { id: "6", name: "Mango Salat", allergens: "A, D, E, F", description: "Salat mit Mango, Kräutern und hausgemachtem Dressing.", options: SALAD_OPTIONS },
-      { id: "7", name: "Avocado Salat", allergens: "A, D, E, F, K", image: dish("avocado-salat"), description: "Salat mit Avocado, Kräutern und hausgemachtem Dressing.", options: SALAD_OPTIONS },
-      { id: "8", name: "Glasnudelsalat", allergens: "A, D, E, F, K", image: dish("glasnudelsalat"), description: "Salat mit Glasnudeln, Kräutern und hausgemachtem Dressing.", options: SALAD_OPTIONS },
+      { id: "7", name: "Avocado Salat", allergens: "A, D, E, F, K", description: "Salat mit Avocado, Kräutern und hausgemachtem Dressing.", options: SALAD_OPTIONS },
+      { id: "8", name: "Glasnudelsalat", allergens: "A, D, E, F, K", description: "Salat mit Glasnudeln, Kräutern und hausgemachtem Dressing.", options: SALAD_OPTIONS },
       { id: "9", name: "Wakame Salat", allergens: "K", description: "Marinierter Seetang, verfeinert mit Sesam.", price: "4,90 €" },
     ],
   },
@@ -139,7 +134,7 @@ const VORSPEISEN_SECTIONS: MenuSubSection[] = [
     title: "Kleine Gerichte",
     items: [
       {
-        id: "10", name: "Sommerrollen", allergens: "D, E, K", note: "2 Stück", image: dish("sommerrollen"),
+        id: "10", name: "Sommerrollen", allergens: "D, E, K", note: "2 Stück",
         description: "Kalte Reispapierrollen mit Salat und Reisnudeln, serviert mit Erdnuss-Soße.",
         options: [
           { label: "Tofu (A)", price: "4,90 €" },
@@ -148,12 +143,12 @@ const VORSPEISEN_SECTIONS: MenuSubSection[] = [
         ],
       },
       { id: "11", name: "Mini Frühlingsrollen", allergens: "A", note: "7 Stück", description: "Knusprig frittierte Frühlingsrollen aus dünnem Teig, gefüllt mit Gemüse, serviert mit süß-sauer Soße.", price: "4,50 €" },
-      { id: "12", name: "Edamame", allergens: "F", image: dish("edamame"), description: "Gekochte und leicht gesalzene Sojabohnen.", price: "4,90 €" },
-      { id: "13", name: "Dim Sum", allergens: "A, B, K", note: "4 Stück", image: dish("dim-sum"), description: "Gedämpfte Teigtaschen mit Garnelenfüllung.", price: "4,90 €" },
+      { id: "12", name: "Edamame", allergens: "F", description: "Gekochte und leicht gesalzene Sojabohnen.", price: "4,90 €" },
+      { id: "13", name: "Dim Sum", allergens: "A, B, K", note: "4 Stück", description: "Gedämpfte Teigtaschen mit Garnelenfüllung.", price: "4,90 €" },
       { id: "14", name: "Gyoza", allergens: "A, F, K", note: "5 Stück", description: "Gebratene Teigtaschen mit Hühnchenfüllung.", price: "4,90 €" },
-      { id: "15", name: "Yakitori", allergens: "A, F, K", note: "3 Stück", image: dish("yakitori"), description: "Gegrillte Hühnchenspieße, mit Sesam verfeinert und serviert mit Yakitori-Soße.", price: "5,50 €" },
+      { id: "15", name: "Yakitori", allergens: "A, F, K", note: "3 Stück", description: "Gegrillte Hühnchenspieße, mit Sesam verfeinert und serviert mit Yakitori-Soße.", price: "5,50 €" },
       { id: "16", name: "Süßkartoffel-Pommes", allergens: "A, C", description: "Süßkartoffel-Pommes, serviert mit hausgemachter Cocktail-Soße.", price: "5,50 €" },
-      { id: "17", name: "Ebi Tempura", allergens: "A, B, K", note: "3 Stück", image: dish("ebi-tempura"), description: "Tigergarnelen in einem leichten, knusprig frittierten Teigmantel nach japanischer Art.", price: "5,90 €" },
+      { id: "17", name: "Ebi Tempura", allergens: "A, B, K", note: "3 Stück", description: "Tigergarnelen in einem leichten, knusprig frittierten Teigmantel nach japanischer Art.", price: "5,90 €" },
       { id: "18", name: "Tôm Cốm", allergens: "A, K", note: "3 Stück", description: "Tigergarnelen in knuspriger Panade aus grünem Reis.", price: "5,90 €" },
     ],
   },
@@ -166,7 +161,7 @@ const HAUPTGERICHTE_SECTIONS: MenuSubSection[] = [
       { id: "20", name: "Bún Trộn", allergens: "A, D, E, K", description: "Reisnudeln mit Salat und Limettendressing, verfeinert mit Erdnüssen und Röstzwiebeln.", options: MAIN_OPTIONS },
       { id: "21", name: "Udon Trộn", allergens: "A, D, E, F, K", description: "Dicke japanische Weizennudeln mit Gemüse und hausgemachter Teriyaki Soße, verfeinert mit Erdnüssen und Röstzwiebeln.", options: MAIN_OPTIONS },
       {
-        id: "22", name: "Phở", allergens: "D", image: dish("pho"),
+        id: "22", name: "Phở", allergens: "D",
         description: "Vietnamesische Reisbandnudelsuppe mit aromatischer Brühe und Sojasprossen, verfeinert mit Koriander und Frühlingszwiebeln.",
         options: [
           { label: "Tofu (A)", price: "11,90 €" },
@@ -180,12 +175,12 @@ const HAUPTGERICHTE_SECTIONS: MenuSubSection[] = [
   {
     title: "Reisgerichte",
     items: [
-      { id: "25", name: "Rotes Curry", allergens: "D, G, E", image: dish("rotes-curry"), description: "Kokos-Curry mit Gemüse, leicht scharf, serviert mit Jasminreis.", options: MAIN_OPTIONS },
-      { id: "26", name: "Mango Curry", allergens: "D, G, E", image: dish("mango-curry"), description: "Fruchtiges Curry mit Mango, Gemüse und Kokosmilch, serviert mit Jasminreis.", options: MAIN_OPTIONS },
-      { id: "27", name: "Erdnuss-Soße", allergens: "D, G, E", image: dish("erdnuss-sosse"), description: "Cremige Erdnuss-Soße mit Kokosmilch und Gemüse, serviert mit Jasminreis.", options: MAIN_OPTIONS },
-      { id: "28", name: "Toky Bowl", allergens: "A, C, E, F, K", image: dish("toky-bowl"), description: "Bowl mit Avocado, Gurke und Salat, serviert mit Jasminreis.", options: MAIN_OPTIONS },
+      { id: "25", name: "Rotes Curry", allergens: "D, G, E", description: "Kokos-Curry mit Gemüse, leicht scharf, serviert mit Jasminreis.", options: MAIN_OPTIONS },
+      { id: "26", name: "Mango Curry", allergens: "D, G, E", description: "Fruchtiges Curry mit Mango, Gemüse und Kokosmilch, serviert mit Jasminreis.", options: MAIN_OPTIONS },
+      { id: "27", name: "Erdnuss-Soße", allergens: "D, G, E", description: "Cremige Erdnuss-Soße mit Kokosmilch und Gemüse, serviert mit Jasminreis.", options: MAIN_OPTIONS },
+      { id: "28", name: "Toky Bowl", allergens: "A, C, E, F, K", description: "Bowl mit Avocado, Gurke und Salat, serviert mit Jasminreis.", options: MAIN_OPTIONS },
       {
-        id: "29", name: "Tokysen Spezial", allergens: "A, F, K", image: dish("tokysen-spezial"),
+        id: "29", name: "Tokysen Spezial", allergens: "A, F, K",
         description: "Gebratenes Gemüse in Pfeffersoße, serviert mit Jasminreis.",
         options: [
           { label: "Hähnchenschenkel (B)", price: "14,90 €" },
@@ -198,10 +193,10 @@ const HAUPTGERICHTE_SECTIONS: MenuSubSection[] = [
   {
     title: "Wok-Gerichte",
     items: [
-      { id: "30", name: "Sen Wok", allergens: "A, D, F, K", image: dish("sen-wok"), description: "Gebratenes Gemüse in hausgemachter Soße, serviert mit Jasminreis.", options: MAIN_OPTIONS },
+      { id: "30", name: "Sen Wok", allergens: "A, D, F, K", description: "Gebratenes Gemüse in hausgemachter Soße, serviert mit Jasminreis.", options: MAIN_OPTIONS },
       { id: "31", name: "Reis Wok", allergens: "A, C, D, F", description: "Gebratener Reis mit Gemüse und Ei, verfeinert mit Kräutern.", options: MAIN_OPTIONS },
       { id: "32", name: "Pho Wok", allergens: "A, C, D, E, F, K", description: "Gebratene Reisbandnudeln mit Gemüse und Ei, verfeinert mit Kräutern.", options: MAIN_OPTIONS },
-      { id: "33", name: "Udon Wok", allergens: "A, D, E, F, K", image: dish("udon-wok"), description: "Gebratene Udon-Nudeln mit Gemüse und hausgemachter Soße.", options: MAIN_OPTIONS },
+      { id: "33", name: "Udon Wok", allergens: "A, D, E, F, K", description: "Gebratene Udon-Nudeln mit Gemüse und hausgemachter Soße.", options: MAIN_OPTIONS },
       { id: "34", name: "Eiernudel Wok", allergens: "A, C, D, E, F, K", description: "Gebratene Eiernudeln mit Gemüse und Ei, verfeinert mit Kräutern.", options: MAIN_OPTIONS },
     ],
   },
@@ -212,12 +207,12 @@ const SUSHI_SECTIONS: MenuSubSection[] = [
     title: "Nigiri",
     sectionNote: "2 Stück – Handgeformter Sushi-Reis, belegt mit einer ausgewählten Zutat",
     items: [
-      { id: "N1", name: "Avocado Nigiri", image: dish("avocado-nigiri"), description: "Avocado", price: "3,90 €" },
+      { id: "N1", name: "Avocado Nigiri", description: "Avocado", price: "3,90 €" },
       { id: "N2", name: "Inari Nigiri", allergens: "1, A, F", description: "Süßlich marinierte Tofutasche", price: "3,90 €" },
-      { id: "N3", name: "Tamago Nigiri", allergens: "C", image: dish("tamago-nigiri"), description: "Japanisches Omelett", price: "3,90 €" },
-      { id: "N4", name: "Ebi Nigiri", allergens: "B", image: dish("ebi-nigiri"), description: "Großgarnelen", price: "4,50 €" },
-      { id: "N5", name: "Sake Nigiri", allergens: "D", image: dish("sake-nigiri"), description: "Lachs (opt. flambiert)", price: "4,50 €" },
-      { id: "N6", name: "Maguro Nigiri", allergens: "D", image: dish("maguro-nigiri"), description: "Thunfisch (opt. flambiert)", price: "4,90 €" },
+      { id: "N3", name: "Tamago Nigiri", allergens: "C", description: "Japanisches Omelett", price: "3,90 €" },
+      { id: "N4", name: "Ebi Nigiri", allergens: "B", description: "Großgarnelen", price: "4,50 €" },
+      { id: "N5", name: "Sake Nigiri", allergens: "D", description: "Lachs (opt. flambiert)", price: "4,50 €" },
+      { id: "N6", name: "Maguro Nigiri", allergens: "D", description: "Thunfisch (opt. flambiert)", price: "4,90 €" },
       { id: "N7", name: "Spicy Tuna Nigiri", allergens: "A, D, F", description: "Thunfisch Tatar · scharfe Soße", price: "4,90 €" },
       { id: "N8", name: "Unagi Nigiri", allergens: "A, D, F", description: "Gegrillter Süßwasseraal · würzige Soße", price: "5,90 €" },
       { id: "N9", name: "Ikura Nigiri", allergens: "D", description: "Lachskaviar", price: "5,90 €" },
@@ -229,17 +224,17 @@ const SUSHI_SECTIONS: MenuSubSection[] = [
     sectionNote: "8 Stück – Sushi-Rolle mit Reis und Nori umwickelt, gefüllt mit einer ausgewählten Zutat",
     items: [
       { id: "M1", name: "Avocado Maki", description: "Avocado", price: "4,50 €" },
-      { id: "M2", name: "Kappa Maki", allergens: "K", image: dish("kappa-maki"), description: "Gurke", price: "4,50 €" },
+      { id: "M2", name: "Kappa Maki", allergens: "K", description: "Gurke", price: "4,50 €" },
       { id: "M3", name: "Salmonskin Maki", allergens: "D", description: "Gegrillte Lachshaut", price: "4,50 €" },
       { id: "M4", name: "Oshinko Maki", allergens: "1, 4, 6, F, K", description: "Eingelegter Rettich", price: "4,50 €" },
       { id: "M5", name: "Inari Maki", allergens: "1, A, F, K", description: "Süßlich marinierte Tofutasche", price: "4,50 €" },
       { id: "M6", name: "Tamago Maki", allergens: "D", description: "Japanisches Omelett", price: "4,50 €" },
       { id: "M7", name: "Ebi Maki", allergens: "B", description: "Großgarnelen", price: "4,90 €" },
-      { id: "M8", name: "Sake Maki", allergens: "D", image: dish("sake-maki"), description: "Lachs", price: "4,90 €" },
+      { id: "M8", name: "Sake Maki", allergens: "D", description: "Lachs", price: "4,90 €" },
       { id: "M9", name: "Sake Avocado Maki", allergens: "D", description: "Lachs · Avocado", price: "4,90 €" },
       { id: "M10", name: "California Maki", allergens: "1, 2, 4, 5, D, A, C, F, K", description: "Surimi · Avocado · Gurke", price: "4,90 €" },
       { id: "M11", name: "Tuna Maki (gegart)", allergens: "C, D, K", description: "Gegarter Thunfisch · Lauch · japanische Mayonnaise", price: "4,90 €" },
-      { id: "M12", name: "Tekka Maki", allergens: "D", image: dish("tekka-maki"), description: "Thunfisch", price: "5,50 €" },
+      { id: "M12", name: "Tekka Maki", allergens: "D", description: "Thunfisch", price: "5,50 €" },
       { id: "M13", name: "Tekka Avocado Maki", allergens: "D", description: "Thunfisch · Avocado", price: "5,50 €" },
       { id: "M14", name: "Unagi Kappa Maki", allergens: "A, D, F", description: "Süßwasseraal · Gurke", price: "5,50 €" },
     ],
@@ -248,11 +243,11 @@ const SUSHI_SECTIONS: MenuSubSection[] = [
     title: "Inside-Out Rolls",
     sectionNote: "8 Stück – Sushi-Rolle mit Reis außen, Sesam und einer ausgewählten Zutat",
     items: [
-      { id: "S1", name: "California Inside-Out Roll", allergens: "1, 2, 4, 5, A, B, C, D, F, K", image: dish("california-io"), description: "Surimi · Avocado · japanische Mayonnaise", price: "7,90 €" },
+      { id: "S1", name: "California Inside-Out Roll", allergens: "1, 2, 4, 5, A, B, C, D, F, K", description: "Surimi · Avocado · japanische Mayonnaise", price: "7,90 €" },
       { id: "S2", name: "Salmonskin Inside-Out Roll", allergens: "D, G, K", description: "Gegrillte Lachshaut · Gurke · Frischkäse", price: "7,90 €" },
       { id: "S3", name: "Gegartes Salmon Inside-Out Roll", allergens: "D, G, K", description: "Gegarter Lachs · Avocado · Frischkäse", price: "7,90 €" },
       { id: "S4", name: "Gegartes Tuna Inside-Out Roll", allergens: "C, D, K", description: "Gegarter Thunfisch · Avocado · japanische Mayonnaise", price: "7,90 €" },
-      { id: "S5", name: "Salmon Inside-Out Roll", allergens: "D, G, K", image: dish("salmon-io"), description: "Lachs · Avocado · Frischkäse", price: "8,50 €" },
+      { id: "S5", name: "Salmon Inside-Out Roll", allergens: "D, G, K", description: "Lachs · Avocado · Frischkäse", price: "8,50 €" },
       { id: "S6", name: "Spicy Salmon Inside-Out Roll", allergens: "D, K", description: "Lachs · Gurke · Cocktail-Soße", price: "8,50 €" },
       { id: "S7", name: "Rucola Salmon Inside-Out Roll", allergens: "D, G, K", description: "Rucola · Lachs · Frischkäse", price: "8,50 €" },
       { id: "S8", name: "Ebi Inside-Out Roll", allergens: "B, K", description: "Großgarnelen · Gurke · Avocado", price: "8,50 €" },
@@ -265,7 +260,7 @@ const SUSHI_SECTIONS: MenuSubSection[] = [
     title: "Vegetarische Inside-Out Rolls",
     sectionNote: "8 Stück – Sushi-Rolle mit Reis außen, Sesam und einer ausgewählten Zutat",
     items: [
-      { id: "S15", name: "Avocado Inside-Out Roll", allergens: "G, K", image: dish("avocado-io"), description: "Avocado · Gurke · Frischkäse", price: "6,90 €" },
+      { id: "S15", name: "Avocado Inside-Out Roll", allergens: "G, K", description: "Avocado · Gurke · Frischkäse", price: "6,90 €" },
       { id: "S16", name: "Rucola Inside-Out Roll", allergens: "G, K", description: "Rucola · Gurke · Frischkäse", price: "6,90 €" },
       { id: "S17", name: "Tamago Inside-Out Roll", allergens: "C, K", description: "Japanisches Omelett · Avocado · Gurke", price: "6,90 €" },
     ],
@@ -275,22 +270,22 @@ const SUSHI_SECTIONS: MenuSubSection[] = [
     sectionNote: "1 Stück – Nori-Blatt Tüte, gefüllt mit Sushi-Reis, einer ausgewählten Zutat und Sesam",
     items: [
       { id: "S20", name: "Ebi Temaki", allergens: "B, K", description: "Großgarnelen · Avocado", price: "5,50 €" },
-      { id: "S21", name: "Salmon Temaki", allergens: "D, K", image: dish("salmon-temaki"), description: "Lachs · Avocado · Flugfischrogen", price: "5,50 €" },
-      { id: "S22", name: "Tuna Temaki", allergens: "D, K", image: dish("tuna-temaki"), description: "Thunfisch · Avocado · Flugfischrogen", price: "5,90 €" },
+      { id: "S21", name: "Salmon Temaki", allergens: "D, K", description: "Lachs · Avocado · Flugfischrogen", price: "5,50 €" },
+      { id: "S22", name: "Tuna Temaki", allergens: "D, K", description: "Thunfisch · Avocado · Flugfischrogen", price: "5,90 €" },
     ],
   },
   {
     title: "Tokysen Spezial Rolls",
     sectionNote: "8 Stück – Mit Umhüllung, Unagi-Soße, Cocktail-Soße und Sesam. Auf Wunsch flambiert",
     items: [
-      { id: "S30", name: "Green Roll", allergens: "G, K", image: dish("green-roll"), description: "Rucola · Gurke · Frischkäse | umhüllt mit Avocado", price: "9,90 €" },
-      { id: "S31", name: "Golden Roll", allergens: "D, G, K", image: dish("golden-roll"), description: "Avocado · Gurke · Rucola · Frischkäse | umhüllt mit Lachs", price: "10,90 €" },
+      { id: "S30", name: "Green Roll", allergens: "G, K", description: "Rucola · Gurke · Frischkäse | umhüllt mit Avocado", price: "9,90 €" },
+      { id: "S31", name: "Golden Roll", allergens: "D, G, K", description: "Avocado · Gurke · Rucola · Frischkäse | umhüllt mit Lachs", price: "10,90 €" },
       { id: "S32", name: "Yakitori Roll", allergens: "A, F, K", description: "Japanischer Hühnchenspieß · Gurke | umhüllt mit Avocado", price: "10,90 €" },
-      { id: "S33", name: "Red Tuna Roll", allergens: "D, G, K", image: dish("red-tuna-roll"), description: "Salmonskin · Gurke · Frischkäse | umhüllt mit Thunfisch · Koriandersalat", price: "11,90 €" },
-      { id: "S34", name: "Lachs Tempura Roll", allergens: "B, D, G, K", image: dish("lachs-tempura-roll"), description: "Knusprig frittierter Lachs · Frischkäse | umhüllt mit Großgarnele", price: "12,90 €" },
+      { id: "S33", name: "Red Tuna Roll", allergens: "D, G, K", description: "Salmonskin · Gurke · Frischkäse | umhüllt mit Thunfisch · Koriandersalat", price: "11,90 €" },
+      { id: "S34", name: "Lachs Tempura Roll", allergens: "B, D, G, K", description: "Knusprig frittierter Lachs · Frischkäse | umhüllt mit Großgarnele", price: "12,90 €" },
       { id: "S35", name: "Beef Sweet Potato Roll", allergens: "A, F, K", description: "Süßkartoffel · Avocado | umhüllt mit Rindfleisch · Koriandersalat", price: "12,90 €" },
       { id: "S36", name: "Rainbow Roll", allergens: "1, 2, 4, 5, A, B, C, D, F, K", description: "Surimi · Gurke · Avocado | umhüllt mit Lachs · Thunfisch · Avocado", price: "12,90 €" },
-      { id: "S37", name: "My Best Roll", allergens: "D, G, K", image: dish("my-best-roll"), description: "Lachs · Avocado · Frischkäse | umhüllt mit Lachs · Thunfisch · Großgarnelen", price: "12,90 €" },
+      { id: "S37", name: "My Best Roll", allergens: "D, G, K", description: "Lachs · Avocado · Frischkäse | umhüllt mit Lachs · Thunfisch · Großgarnelen", price: "12,90 €" },
       { id: "S38", name: "Black Tiger Roll", allergens: "B, D, G, K", description: "Knusprig frittierte Großgarnelen · Frischkäse | umhüllt mit Süßwasseraal", price: "13,90 €" },
     ],
   },
@@ -299,7 +294,7 @@ const SUSHI_SECTIONS: MenuSubSection[] = [
     sectionNote: "7 Stück – Große Sushi-Rolle, paniert und knusprig frittiert, verfeinert mit Sesam, Unagi- und Cocktail-Soße",
     items: [
       { id: "S40", name: "Crispy Veggie Roll", allergens: "1, 3, 4, 6, A, C, F, K", description: "Gurke · Avocado · eingelegter Rettich · Japanisches Omelett", price: "8,00 €" },
-      { id: "S41", name: "Crispy Salmon Roll", allergens: "1, 2, 4, 5, D, A, C, F, G, K", image: dish("crispy-salmon-roll"), description: "Lachs · Avocado · Gurke · Frischkäse", price: "8,50 €" },
+      { id: "S41", name: "Crispy Salmon Roll", allergens: "1, 2, 4, 5, D, A, C, F, G, K", description: "Lachs · Avocado · Gurke · Frischkäse", price: "8,50 €" },
       { id: "S42", name: "Crispy Tuna Roll", allergens: "A, C, F, G, K", description: "Gegarter Thunfisch · Gurke · Frischkäse · Lauchzwiebeln", price: "8,50 €" },
       { id: "S43", name: "Crispy Chicken Roll", allergens: "A, C, F, K", description: "Hühnchen Tempura · Gurke · Lauchzwiebeln", price: "8,90 €" },
       { id: "S44", name: "Crispy Duck Roll", allergens: "A, C, F, K", description: "Enten Tempura · Gurke · Lauchzwiebeln", price: "8,90 €" },
@@ -310,9 +305,9 @@ const SUSHI_SECTIONS: MenuSubSection[] = [
     title: "Sashimi",
     sectionNote: "Biofrisches Fischfilet, pur serviert",
     items: [
-      { id: "S50", name: "Sake Sashimi", allergens: "D", note: "8 Stück", image: dish("sake-sashimi"), description: "Frisches Lachsfilet, pur serviert", price: "12,90 €" },
+      { id: "S50", name: "Sake Sashimi", allergens: "D", note: "8 Stück", description: "Frisches Lachsfilet, pur serviert", price: "12,90 €" },
       { id: "S51", name: "Tuna Sashimi", allergens: "D", note: "8 Stück", description: "Frisches Thunfischfilet, pur serviert", price: "13,90 €" },
-      { id: "S52", name: "Sake & Tuna Sashimi", allergens: "D", note: "8 Stück", image: dish("sake-tuna-sashimi"), description: "Lachs · Thunfisch, frisch und pur serviert", price: "13,90 €" },
+      { id: "S52", name: "Sake & Tuna Sashimi", allergens: "D", note: "8 Stück", description: "Lachs · Thunfisch, frisch und pur serviert", price: "13,90 €" },
       { id: "S53", name: "Mix Sashimi", allergens: "D, B", note: "8 Stück", description: "Lachs · Thunfisch · Großgarnelen, frisch und pur serviert", price: "13,90 €" },
       { id: "S54", name: "Aburi Sashimi", allergens: "D", note: "8 Stück", description: "Flambierter Lachs · Flambierter Thunfisch, leicht angeflammt und aromatisch serviert", price: "14,90 €" },
     ],
@@ -324,11 +319,11 @@ const SUSHI_SECTIONS: MenuSubSection[] = [
       { name: "I Love Veggie", allergens: "A, C, F, K", description: "8 Avocado Maki · 8 Kappa Maki · 7 Veggie Crispy Big Roll", price: "13,90 €" },
       { name: "I Love Salmon", allergens: "D, G, K", description: "2 Sake Nigiri · 8 Sake Maki · 8 Salmon Inside-Out", price: "14,90 €" },
       { name: "Spring Set", allergens: "B, D, G, K", description: "1 Ebi Nigiri · 1 Sake Nigiri · 1 Maguro Nigiri · 4 Avocado Maki · 4 Kappa Maki · 4 Salmon Inside-Out", price: "12,90 €" },
-      { name: "Salmon Set (gekocht)", allergens: "A, C, D, G, F, K", image: dish("salmon-set"), description: "8 Sake Maki · 8 Salmon Inside-Out · 7 Crispy Salmon Roll", price: "14,90 €" },
+      { name: "Salmon Set (gekocht)", allergens: "A, C, D, G, F, K", description: "8 Sake Maki · 8 Salmon Inside-Out · 7 Crispy Salmon Roll", price: "14,90 €" },
       { name: "Tuna Set (gekocht)", allergens: "A, C, D, G, F, K", description: "8 Tuna Maki · 8 Tuna Inside-Out · 7 Crispy Tuna Roll", price: "14,90 €" },
       { name: "Kizuna Set", allergens: "A, C, F, K", note: "für 2 Personen empfohlen", description: "8 Avocado Maki · 8 Sake Maki · 2 Ebi Nigiri · 2 Sake Nigiri · 2 Maguro Nigiri · 8 Black Tiger Roll · 7 Crispy Chicken Roll", price: "34,90 €" },
       { name: "Tomodachi Set", allergens: "A, C, D, F, G, K", note: "für 3 Personen empfohlen", description: "1 Tamago Nigiri · 1 Ebi Nigiri · 1 Sake Nigiri · 1 Maguro Nigiri · 4 Avocado Maki · 4 Kappa Maki · 4 Sake Maki · 4 Tekka Maki · 4 Avocado Inside-Out · 4 Salmon Inside-Out · 8 My Best Roll · 7 Crispy Veggie Roll · 7 Crispy Salmon Roll", price: "49,90 €" },
-      { name: "Kazoku Set", allergens: "A, C, D, F, G, K", note: "für 4 Personen empfohlen", image: dish("kazoku-set"), description: "8 Avocado Maki · 8 Kappa Maki · 4 Sake Maki · 4 Tekka Maki · 2 Ebi Nigiri · 2 Sake Nigiri · 2 Maguro Nigiri · 8 Salmon Inside-Out · 8 Rainbow Roll · 7 Crispy Chicken Roll · 7 Crispy Duck Roll · 8 Sake Sashimi", price: "64,90 €" },
+      { name: "Kazoku Set", allergens: "A, C, D, F, G, K", note: "für 4 Personen empfohlen", description: "8 Avocado Maki · 8 Kappa Maki · 4 Sake Maki · 4 Tekka Maki · 2 Ebi Nigiri · 2 Sake Nigiri · 2 Maguro Nigiri · 8 Salmon Inside-Out · 8 Rainbow Roll · 7 Crispy Chicken Roll · 7 Crispy Duck Roll · 8 Sake Sashimi", price: "64,90 €" },
     ],
   },
 ];
@@ -340,7 +335,7 @@ const DESSERT_SECTIONS: MenuSubSection[] = [
       { id: "D1", name: "Chuối Chiên", allergens: "A, K", description: "Frittierte Banane im knusprigen Teigmantel, verfeinert mit Honig und Sesam.", price: "4,50 €" },
       { id: "D2", name: "Táo Chiên", allergens: "A, K", description: "Frittierter Apfel im knusprigen Teigmantel, verfeinert mit Honig und Sesam.", price: "4,50 €" },
       { id: "D3", name: "Mochi", description: "Japanischer Klebreiskuchen mit weicher Füllung.", price: "4,90 €" },
-      { id: "D4", name: "Lava Cake", allergens: "A, C, F, G", image: dish("lava-cake"), description: "Warmer Schokoladenkuchen mit flüssigem Schokoladenkern.", price: "4,90 €" },
+      { id: "D4", name: "Lava Cake", allergens: "A, C, F, G", description: "Warmer Schokoladenkuchen mit flüssigem Schokoladenkern.", price: "4,90 €" },
       { id: "D5", name: "Bánh Chuối", allergens: "E, K", description: "Gedämpfter vietnamesischer Bananen-Klebreiskuchen mit Kokosmilch, garniert mit Sesam und Erdnüssen.", price: "4,90 €" },
       { id: "D6", name: "Xôi Xoài", allergens: "E, K", description: "Vietnamesischer Klebreis mit frischer Mango, Kokosmilch, garniert mit Sesam und Erdnüssen.", price: "5,50 €" },
     ],
@@ -407,14 +402,14 @@ const GETRAENKE_SECTIONS: MenuSubSection[] = [
       { name: "Grüntee", price: "3,50 €" },
       { name: "Ginger Zest", description: "Ingwer · Limette · Minze · Honig", price: "4,50 €" },
       { name: "Amber Spice", description: "Ingwer · Orange · Zimt · Minze · Honig", price: "4,50 €" },
-      { name: "Golden Elixir", image: dish("golden-elixir"), description: "Ingwer · Kumquat · Jujube · Zimt · Minze · Honig", price: "5,50 €" },
+      { name: "Golden Elixir", description: "Ingwer · Kumquat · Jujube · Zimt · Minze · Honig", price: "5,50 €" },
     ],
   },
   {
     title: "Kaffee",
     items: [
-      { name: "Cà Phê Phin", image: dish("ca-phe-phin"), description: "Vietnamesischer Filterkaffee · Kondensmilch", price: "4,90 €" },
-      { name: "Cà Phê Sữa Đá", image: dish("ca-phe-sua-da"), description: "Vietnamesischer Filterkaffee · Kondensmilch · Eis", price: "5,50 €" },
+      { name: "Cà Phê Phin", description: "Vietnamesischer Filterkaffee · Kondensmilch", price: "4,90 €" },
+      { name: "Cà Phê Sữa Đá", description: "Vietnamesischer Filterkaffee · Kondensmilch · Eis", price: "5,50 €" },
     ],
   },
   {
@@ -429,15 +424,15 @@ const GETRAENKE_SECTIONS: MenuSubSection[] = [
       { name: "Golden Glam", allergens: "1, 4", description: "Holunderblüte · Ingwer", price: "5,50 €" },
       { name: "Tropical Coco", allergens: "1", description: "Lychee · Maracuja · Kokos", price: "5,50 €" },
       { name: "Vanilla Passion", allergens: "1", description: "Mango · Maracuja · Vanille", price: "5,50 €" },
-      { name: "Butterfly Breeze", image: dish("butterfly-breeze"), description: "Maracuja · Limette · Schmetterlingserbsenblume", price: "5,50 €" },
+      { name: "Butterfly Breeze", description: "Maracuja · Limette · Schmetterlingserbsenblume", price: "5,50 €" },
     ],
   },
   {
     title: "Lassi",
     sectionNote: "Cremiger Joghurt-Drink aus frischen Früchten",
     items: [
-      { name: "Mango Lassi", allergens: "G", image: dish("mango-lassi"), price: "4,90 €" },
-      { name: "Banana Lassi", allergens: "G", image: dish("banana-lassi"), price: "4,90 €" },
+      { name: "Mango Lassi", allergens: "G", price: "4,90 €" },
+      { name: "Banana Lassi", allergens: "G", price: "4,90 €" },
       { name: "Avocado Lassi", allergens: "G", price: "4,90 €" },
       { name: "Mango-Banana Lassi", allergens: "G", price: "4,90 €" },
     ],
@@ -445,9 +440,9 @@ const GETRAENKE_SECTIONS: MenuSubSection[] = [
   {
     title: "Cocktails",
     items: [
-      { name: "Mojito", image: dish("mojito"), description: "Weißer Rum · Minze · Limette · Brauner Zucker", price: "6,90 €" },
-      { name: "Gin Tonic", allergens: "8", image: dish("gin-tonic"), description: "Gin · Tonic Water", price: "6,90 €" },
-      { name: "Island Flow", image: dish("island-flow"), description: "Weißer Rum · Maracuja · Orange · Ananas", price: "7,50 €" },
+      { name: "Mojito", description: "Weißer Rum · Minze · Limette · Brauner Zucker", price: "6,90 €" },
+      { name: "Gin Tonic", allergens: "8", description: "Gin · Tonic Water", price: "6,90 €" },
+      { name: "Island Flow", description: "Weißer Rum · Maracuja · Orange · Ananas", price: "7,50 €" },
       { name: "Double Passion", description: "Brauner Rum · Weißer Rum · Zitrone · Maracuja", price: "7,50 €" },
       { name: "Almond Sunset", allergens: "H, 1", description: "Havana Club · Orange · Maracuja · Limette · Mandel", price: "7,50 €" },
       { name: "Tokysen Mule", allergens: "H, 1", description: "Vietnamesischer Reisschnaps · Limette · Ingwer · Gurke", price: "7,50 €" },
@@ -472,7 +467,7 @@ const GETRAENKE_SECTIONS: MenuSubSection[] = [
     items: [
       { name: "Prosecco", allergens: "L", price: "0,10 l – 4,50 €" },
       { name: "Hugo", allergens: "L, 1", description: "Prosecco · Holunderblüte · Minze", price: "6,90 €" },
-      { name: "Aperol Spritz", allergens: "L, 1, 4", image: dish("aperol-spritz"), description: "Prosecco · Aperol", price: "6,90 €" },
+      { name: "Aperol Spritz", allergens: "L, 1, 4", description: "Prosecco · Aperol", price: "6,90 €" },
       { name: "Mango Spritz", allergens: "L", description: "Prosecco · Mango", price: "6,90 €" },
       { name: "Campari Orange", allergens: "1, 4", price: "6,90 €" },
       { name: "Campari", allergens: "1, 4", price: "4 cl – 4,50 €" },
@@ -712,10 +707,7 @@ function FoodShowcase({ images }: { images: typeof FOOD_IMAGES }) {
 function MenuItemCard({ item }: { item: MenuItem }) {
   const rows = getPriceRows(item);
   return (
-    <div className={`menu-item${item.image ? " menu-item--with-image" : ""}`}>
-      {item.image && (
-        <img alt={item.name} className="menu-item-image" decoding="async" loading="lazy" src={item.image} />
-      )}
+    <div className="menu-item">
       <div className="menu-item-body">
         <div className="menu-item-header">
           {item.id && <span className="menu-item-id">{item.id}</span>}
