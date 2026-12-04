@@ -683,6 +683,27 @@ h2::before {
   transition: border-color 200ms ease, background 200ms ease;
 }
 
+/* Gericht mit Foto: Bild links, Text rechts */
+.menu-item--with-image {
+  align-items: flex-start;
+  display: flex;
+  gap: 16px;
+}
+
+.menu-item-body { flex: 1; min-width: 0; }
+
+.menu-item-image {
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  flex: 0 0 112px;
+  height: 112px;
+  object-fit: cover;
+  transition: transform 300ms ease;
+  width: 112px;
+}
+
+.menu-item--with-image:hover .menu-item-image { transform: scale(1.06); }
+
 .menu-item:hover {
   background: rgba(255,255,255,0.85);
   border-color: rgba(184,122,40,0.3);
@@ -1149,6 +1170,8 @@ h2::before {
   .strip-item { height: 280px; margin-right: 10px; }
 
   .menu-grid { grid-template-columns: 1fr; }
+  .menu-item--with-image { gap: 12px; }
+  .menu-item-image { flex-basis: 84px; height: 84px; width: 84px; }
 
   .allergen-grid { column-count: 2; }
 
